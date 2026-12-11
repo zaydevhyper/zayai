@@ -5,7 +5,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -q ZayAI.zip
+        with:
+          fetch-depth: 0
+      - run: |
+          Z=$(git log -1 --name-only --format= --diff-filter=AM -- '*.zip' | head -1)
+          echo "Pakai: $Z"
+          unzip -qo "$Z"
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -16,7 +21,6 @@ jobs:
       - run: gradle assembleDebug -p ZayAI
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
       - uses: actions/upload-artifact@v4
         with:
           name: ZayAI-APK
