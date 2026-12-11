@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;height:100%;background:#000}iframe{width:100%;height:100%;border:0}</style></head><body><div id="p"></div>
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+var pl,tmr,first=new URLSearchParams(location.search).get('v');
+function A(f,a){try{Android[f](a)}catch(e){}}
+function watch(){clearTimeout(tmr);tmr=setTimeout(function(){var s=pl&&pl.getPlayerState?pl.getPlayerState():-1;if(s!==1&&s!==2&&s!==3)A('err',0)},9000)}
+function onYouTubeIframeAPIReady(){pl=new YT.Player('p',{width:'100%',height:'100%',videoId:first,playerVars:{playsinline:1,autoplay:1,rel:0,origin:location.origin},events:{onReady:function(e){e.target.playVideo();watch()},onError:function(e){A('err',e.data)},onStateChange:function(e){if(e.data===1)clearTimeout(tmr);if(e.data===0)A('ended',0)}}})}
+function play(i){if(pl&&pl.loadVideoById){pl.loadVideoById(i);watch()}}
+function toggle(){if(!pl)return;pl.getPlayerState()===1?pl.pauseVideo():pl.playVideo()}
+</script></body></html>
